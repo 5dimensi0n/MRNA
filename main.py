@@ -1,6 +1,11 @@
 
-from tqdm import tqdm
+import sys
 import time
+toolbar_width = 40
+sys.stdout.write("[%s]" % (" " * toolbar_width))
+sys.stdout.flush()
+sys.stdout.write("\b" * (toolbar_width+1))
+
 codons = {
     "TTT": "Phenylalanine ", "TCT": "Serine ", "TAT": "Tyrosine ", "TGT": "Cysteine ", 
     "TTC": "Phenylalanine ", "TCC": "Serine ", "TAC": "Tyrosine ", "TGC": "Cysteine ",
@@ -37,14 +42,17 @@ def running():
     def is_valid_dna(s):
         return set(s.upper()).issubset({'G', 'C', 'A', 'T'}) and DNA.startswith("ATG") and DNA.endswith("TGA") or  DNA.endswith("TAA") or  DNA.endswith("TAG")
     if (is_valid_dna(DNA)) == True:
-        for i in tqdm(range(100)):
-                        time.sleep(0.02)
+        
         MRNA = DNA.translate(str.maketrans({'C': 'G', 'T': 'A', 'A': 'U', 'G': 'C'}))
         print(f"MRNA: {MRNA}")
         ProteinRead = input('\033[32mWould you like to decode (Y/n): \033[0m\n')
         if ProteinRead == "Y" or "y" or "Yes" or "yes":
-            for i in tqdm(range(100)):
-                time.sleep(0.05)
+            for i in range(toolbar_width):
+                time.sleep(0.1)
+                sys.stdout.write("-")
+                sys.stdout.flush()
+
+            sys.stdout.write("]\n")
             result = decode_dna(DNA)
             print(f"\033[34m{result}\033[0m") 
     else:
