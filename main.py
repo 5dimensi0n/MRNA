@@ -46,7 +46,7 @@ def running():
             for i in tqdm(range(100)):
                 time.sleep(0.05)
             result = decode_dna(DNA)
-            print(colored(result, 'red')) 
+            print(colored(result, 'blue')) 
     else:
         print("invalid sequence, Try to only use the letters GCAT or start with ATG and end with a valid end sequence!")
         running()
