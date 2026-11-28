@@ -1,24 +1,26 @@
 from termcolor import colored
+from tqdm import tqdm
+import time
 codons = {
-    "TTT": "Phe", "TCT": "Ser", "TAT": "Tyr", "TGT": "Cys", 
-    "TTC": "Phe", "TCC": "Ser", "TAC": "Tyr", "TGC": "Cys",
-    "TTA": "Leu", "TCA": "Ser", "TAA": " STOP", "TGA": " STOP", 
-    "TTG": "Leu", "TCG": "Ser", "TAG": " STOP", "TGG": "TRP", 
+    "TTT": "Phenylalanine ", "TCT": "Serine ", "TAT": "Tyrosine ", "TGT": "Cysteine ", 
+    "TTC": "Phenylalanine ", "TCC": "Serine ", "TAC": "Tyrosine ", "TGC": "Cysteine ",
+    "TTA": "Leucine ", "TCA ": "Serine ", "TAA": "STOP ", "TGA": "STOP ", 
+    "TTG": "Leucine ", "TCG ": "Serine ", "TAG": "STOP ", "TGG": "Tryrophan ", 
     
-    "CTT" : "Leu", "CCT" : "Pro", "CAT" : "His", "CGT" : "Arg",
-    "CTC" : "Leu", "CCC" : "Pro", "CAC" : "His", "CGC" : "Arg",
-    "CTA" : "Leu", "CCA" : "Pro", "CAA" : "Gin", "CGA" : "Arg",
-    "CTG" : "Leu", "CCG" : "Pro", "CAG" : "Gin", "CGG" : "Arg",
+    "CTT" : "Leucine ", "CCT" : "Proline ", "CAT" : "Histidine ", "CGT" : "Arginine ",
+    "CTC" : "Leucine ", "CCC" : "Proline ", "CAC" : "Histidine ", "CGC" : "Arginine ",
+    "CTA" : "Leucine ", "CCA" : "Proline ", "CAA" : "Glutamine ", "CGA" : "Arginine ",
+    "CTG" : "Leucine ", "CCG" : "Proline ", "CAG" : "Glutamine ", "CGG" : "Arginine ",
     
-    "ATT" : "Ile", "ACT" : "Thr", "AAT" : "Asn", "AGT" : "Ser", 
-    "ATC" : "Ile", "ACC" : "Thr", "AAC" : "Asn", "AGC" : "Ser", 
-    "ATA" : "Ile", "ACA" : "Thr", "AAA" : "Lys", "AGA" : "Arg", 
-    "ATG" : "Met", "ACG" : "Thr", "AAG" : "Lys", "AGG" : "Arg", 
+    "ATT" : "Isoleucine ", "ACT" : "Threonine ", "AAT" : "Asparagine ", "AGT" : "Serine ", 
+    "ATC" : "Isoleucine ", "ACC" : "Threonine ", "AAC" : "Asparagine ", "AGC" : "Serine ", 
+    "ATA" : "Isoleucine ", "ACA" : "Threonine ", "AAA" : "Lysine ", "AGA" : "Arginine ", 
+    "ATG" : "Methionine(Start) ", "ACG" : "Threonine ", "AAG" : "Lysine ", "AGG" : "Arginine ", 
 
-    "GTT": "Val", "GCT": "Ala", "GAT": "Asp", "GGT": "Gly", 
-    "GTC": "Val", "GCC": "Ala", "GAC": "Asp", "GGC": "Gly",
-    "GTA": "Val", "GCA": "Ala", "GAA": "Glu", "GGA": "Gly",
-    "GTG": "Val", "GCG": "Ala", "GAG": "Glu", "GGG": "Gly",
+    "GTT": "Valine ", "GCT": "Alanine ", "GAT": "Aspartic-acid ", "GGT": "Glycine ", 
+    "GTC": "Valine ", "GCC": "Alanine ", "GAC": "Aspartic-acid ", "GGC": "Glycine ",
+    "GTA": "Valine ", "GCA": "Alanine ", "GAA": "Glutamic-acid ", "GGA": "Glycine ",
+    "GTG": "Valine ", "GCG": "Alanine ", "GAG": "Glutamic-acid ", "GGG": "Glycine ",
 }
 def decode_dna(dna_sequence, chunk_size=3):
     protein = []
@@ -26,21 +28,26 @@ def decode_dna(dna_sequence, chunk_size=3):
     for i in range(0, len(dna_sequence) - chunk_size + 1, chunk_size):
         codon = dna_sequence[i:i+chunk_size]
     
-        amino_acid = codons.get(codon, "?")
+        amino_acid = codons.get(codon, "???")
         protein.append(amino_acid)
         
     return "".join(protein)
-
-DNA = input(colored('Insert sequence: ', 'green'))
-def is_valid_dna(s):
-    return set(s.upper()).issubset({'G', 'C', 'A', 'T'})
-if (is_valid_dna(DNA)) == True:
-    MRNA = DNA.translate(str.maketrans({'C': 'G', 'T': 'A', 'A': 'U', 'G': 'C'}))
-    print(f"MRNA: {MRNA}")
-    ProteinRead = input(colored('Would you like to decode (Y/n):', 'green'))
-    if ProteinRead == "Y" or "y" or "Yes" or "yes":
-        result = decode_dna(DNA)
-        print(result) 
-else:
-    print("invalid sequence, does not contain GCAT")
- 
+def running():
+    DNA = input(colored('Insert sequence: ', 'green'))
+    def is_valid_dna(s):
+        return set(s.upper()).issubset({'G', 'C', 'A', 'T'}) and DNA.startswith("ATG") and DNA.endswith("TGA") or  DNA.endswith("TAA") or  DNA.endswith("TAG")
+    if (is_valid_dna(DNA)) == True:
+        for i in tqdm(range(100)):
+                        time.sleep(0.05)
+        MRNA = DNA.translate(str.maketrans({'C': 'G', 'T': 'A', 'A': 'U', 'G': 'C'}))
+        print(f"MRNA: {MRNA}")
+        ProteinRead = input(colored('Would you like to decode (Y/n): ', 'green'))
+        if ProteinRead == "Y" or "y" or "Yes" or "yes":
+            for i in tqdm(range(100)):
+                time.sleep(0.05)
+            result = decode_dna(DNA)
+            print(colored(result, 'red')) 
+    else:
+        print("invalid sequence, Try to only use the letters GCAT or start with ATG and end with a valid end sequence!")
+        running()
+running()
