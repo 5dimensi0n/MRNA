@@ -1,4 +1,4 @@
-from termcolor import colored
+
 from tqdm import tqdm
 import time
 codons = {
@@ -33,21 +33,21 @@ def decode_dna(dna_sequence, chunk_size=3):
         
     return "".join(protein)
 def running():
-    DNA = input(colored('Insert sequence: ', 'green'))
+    DNA = input('\033[34mInsert Sequence\033[0m\n')
     def is_valid_dna(s):
         return set(s.upper()).issubset({'G', 'C', 'A', 'T'}) and DNA.startswith("ATG") and DNA.endswith("TGA") or  DNA.endswith("TAA") or  DNA.endswith("TAG")
     if (is_valid_dna(DNA)) == True:
         for i in tqdm(range(100)):
-                        time.sleep(0.05)
+                        time.sleep(0.02)
         MRNA = DNA.translate(str.maketrans({'C': 'G', 'T': 'A', 'A': 'U', 'G': 'C'}))
         print(f"MRNA: {MRNA}")
-        ProteinRead = input(colored('Would you like to decode (Y/n): ', 'green'))
+        ProteinRead = input('\033[32mWould you like to decode (Y/n): \033[0m\n')
         if ProteinRead == "Y" or "y" or "Yes" or "yes":
             for i in tqdm(range(100)):
                 time.sleep(0.05)
             result = decode_dna(DNA)
-            print(colored(result, 'blue')) 
+            print(f"\033[34m{result}\033[0m") 
     else:
-        print(colored("invalid sequence, Try to only use the letters GCAT or start with ATG and end with a valid end sequence!", "red"))
+        print(f"\033[31minvalid sequence, Try to only use the letters GCAT or start with ATG and end with a valid end sequence!\033[0m")
         running()
 running()
