@@ -48,6 +48,6 @@ def running():
             result = decode_dna(DNA)
             print(colored(result, 'blue')) 
     else:
-        print("invalid sequence, Try to only use the letters GCAT or start with ATG and end with a valid end sequence!")
+        print(colored("invalid sequence, Try to only use the letters GCAT or start with ATG and end with a valid end sequence!", "red"))
         running()
 running()
