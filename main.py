@@ -20,15 +20,6 @@ codons = {
     "GTA": "Val", "GCA": "Ala", "GAA": "Glu", "GGA": "Gly",
     "GTG": "Val", "GCG": "Ala", "GAG": "Glu", "GGG": "Gly",
 }
-DNA = input(colored('Insert sequence: ', 'green'))
-def is_valid_dna(s):
-    return set(s.upper()).issubset({'G', 'C', 'A', 'T'})
-if (is_valid_dna(DNA)) == True:
-    MRNA = DNA.translate(str.maketrans({'C': 'G', 'T': 'A', 'A': 'U', 'G': 'C'}))
-    print(MRNA)
-else:
-    print("invalid sequence, does not contain GCAT")
-
 def decode_dna(dna_sequence, chunk_size=3):
     protein = []
     
@@ -39,5 +30,17 @@ def decode_dna(dna_sequence, chunk_size=3):
         protein.append(amino_acid)
         
     return "".join(protein)
-result = decode_dna(DNA)
-print(result)  
+
+DNA = input(colored('Insert sequence: ', 'green'))
+def is_valid_dna(s):
+    return set(s.upper()).issubset({'G', 'C', 'A', 'T'})
+if (is_valid_dna(DNA)) == True:
+    MRNA = DNA.translate(str.maketrans({'C': 'G', 'T': 'A', 'A': 'U', 'G': 'C'}))
+    print(f"MRNA: {MRNA}")
+    ProteinRead = input(colored('Would you like to decode (Y/n):', 'green'))
+    if ProteinRead == "Y" or "y" or "Yes" or "yes":
+        result = decode_dna(DNA)
+        print(result) 
+else:
+    print("invalid sequence, does not contain GCAT")
+ 
